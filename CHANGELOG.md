@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.1.1 (2026-12-30)
+
+- Fixed "Load from editor" on IntelliJ IDEA 2025.3, 2026.1 and 2026.2 by resolving `FileEditorManager.getInstance(Project)` without a version-specific `Companion` field reference.
+
 ## 2026.1.0 (2026-12-30)
 
 - First Marketplace release of GROQ Query for JetBrains IDEs.

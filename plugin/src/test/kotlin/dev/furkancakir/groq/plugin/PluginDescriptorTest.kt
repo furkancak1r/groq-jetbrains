@@ -20,7 +20,7 @@ class PluginDescriptorTest {
         assertTrue(descriptor.contains("<name>GROQ Query</name>"))
         assertTrue(descriptor.contains("<vendor url=\"https://github.com/furkancakir\">Furkan Çakır</vendor>"))
         assertFalse(descriptor.contains("github.com/furkancakir/semantic-diff"))
-        assertTrue(descriptor.contains("<version>2026.1.0</version>"))
+        assertTrue(descriptor.contains("<version>2026.1.1</version>"))
         assertTrue(descriptor.contains("<depends>com.intellij.modules.platform</depends>"))
         assertTrue(descriptor.contains("<product-descriptor"))
         assertTrue(descriptor.contains("code=\"PGROQ\""))

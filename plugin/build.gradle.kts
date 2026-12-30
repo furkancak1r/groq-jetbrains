@@ -1,10 +1,12 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
+
 plugins {
     kotlin("jvm")
     id("org.jetbrains.intellij.platform")
 }
 
 group = "dev.furkancakir.groq"
-version = "2026.1.0"
+version = "2026.1.1"
 
 repositories {
     mavenCentral()
@@ -48,6 +50,9 @@ intellijPlatform {
     pluginVerification {
         ides {
             current()
+            create(IntelliJPlatformType.IntellijIdea, "2026.2.7")
+            create(IntelliJPlatformType.IntellijIdea, "2026.1.5.3")
+            create(IntelliJPlatformType.IntellijIdea, "2025.3.6.4")
         }
     }
 }

@@ -3,7 +3,6 @@ package dev.furkancakir.groq.plugin.ui
 import com.intellij.ide.BrowserUtil
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.ApplicationManager
-import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.fileTypes.PlainTextFileType
 import com.intellij.openapi.options.ShowSettingsUtil
 import com.intellij.openapi.project.Project
@@ -188,7 +187,7 @@ class GroqPanel(private val project: Project) : JPanel(BorderLayout()), Disposab
     }
 
     private fun loadFromActiveEditor() {
-        val editor = FileEditorManager.getInstance(project).selectedTextEditor
+        val editor = FileEditorManagerCompat.getInstance(project).selectedTextEditor
         if (editor == null) {
             statusLabel.text = "No active editor."
             return
