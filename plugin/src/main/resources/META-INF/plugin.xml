@@ -1,0 +1,75 @@
+<idea-plugin>
+    <id>dev.furkancakir.groq</id>
+    <name>GROQ Query</name>
+    <vendor url="https://github.com/furkancakir">Furkan Çakır</vendor>
+    <version>2026.1.0</version>
+    <idea-version since-build="253" until-build="263.*"/>
+
+    <description><![CDATA[
+<p><b>GROQ Query</b> brings the GROQ query language for <a href="https://www.sanity.io/">Sanity</a> into JetBrains IDEs.</p>
+<ul>
+  <li>Syntax highlighting for <code>.groq</code> files, with a customizable color settings page.</li>
+  <li>Code completion for GROQ keywords, built-in functions, namespaced functions, system fields, and namespaces.</li>
+  <li>Line comments (<code>//</code>) and bracket matching.</li>
+  <li>A <b>GROQ Query</b> tool window that runs the current query against the Sanity Content Lake API and shows the JSON result.</li>
+  <li>Run a query from the editor with <b>Tools | Run GROQ Query</b> or the editor context menu.</li>
+  <li>Reads <code>projectId</code> and <code>dataset</code> from <code>sanity.cli.*</code> / <code>sanity.config.*</code> or <code>.env</code> when settings are empty.</li>
+  <li>Platform-only plugin: works in WebStorm, IntelliJ IDEA, PyCharm, Rider and other JetBrains IDEs.</li>
+</ul>
+<p>Open <b>Tools | GROQ Query</b> or the <b>GROQ Query</b> tool window to get started. Configure or override project settings in <b>Settings | Tools | GROQ Query</b>.</p>
+]]></description>
+
+    <change-notes><![CDATA[
+<h3>2026.1.0</h3>
+<ul>
+  <li>First release: GROQ language support for .groq files with syntax highlighting, completion, comments and bracket matching.</li>
+  <li>GROQ Query tool window with Sanity Content Lake query execution and formatted JSON results.</li>
+  <li>Editor action and context menu action to run the current GROQ query.</li>
+  <li>Automatic projectId/dataset detection from Sanity CLI/config files and .env, with manual settings and optional API token.</li>
+  <li>Paid plugin with a 30-day trial and JetBrains Marketplace licensing.</li>
+</ul>
+]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <product-descriptor code="PGROQ" release-date="20261230" release-version="20261" optional="false"/>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="GROQ"
+                  extensions="groq"
+                  implementationClass="dev.furkancakir.groq.plugin.language.GroqFileType"
+                  fieldName="INSTANCE"
+                  language="GROQ"/>
+        <lang.syntaxHighlighterFactory language="GROQ"
+                                       implementationClass="dev.furkancakir.groq.plugin.language.GroqSyntaxHighlighterFactory"/>
+        <lang.commenter language="GROQ"
+                        implementationClass="dev.furkancakir.groq.plugin.language.GroqCommenter"/>
+        <lang.braceMatcher language="GROQ"
+                           implementationClass="dev.furkancakir.groq.plugin.language.GroqBraceMatcher"/>
+        <colorSettingsPage implementation="dev.furkancakir.groq.plugin.language.GroqColorSettingsPage"/>
+        <completion.contributor language="GROQ"
+                                id="GroqCompletionContributor"
+                                order="last"
+                                implementationClass="dev.furkancakir.groq.plugin.language.GroqCompletionContributor"/>
+        <toolWindow id="GROQ Query"
+                    anchor="right"
+                    icon="/icons/groq.svg"
+                    factoryClass="dev.furkancakir.groq.plugin.ui.GroqToolWindowFactory"
+                    canCloseContents="false"/>
+        <applicationService serviceImplementation="dev.furkancakir.groq.plugin.client.GroqSettings"/>
+        <applicationConfigurable parentId="tools"
+                                 id="dev.furkancakir.groq.settings"
+                                 displayName="GROQ Query"
+                                 instance="dev.furkancakir.groq.plugin.ui.GroqConfigurable"/>
+    </extensions>
+
+    <actions>
+        <action id="Groq.RunQueryAction"
+                class="dev.furkancakir.groq.plugin.ui.GroqRunAction"
+                text="Run GROQ Query"
+                description="Run the current GROQ query against Sanity">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

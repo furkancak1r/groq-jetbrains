@@ -1,0 +1,16 @@
+# Gradle / Kotlin
+.gradle/
+build/
+.kotlin/
+out/
+
+# IntelliJ
+.idea/
+.intellijPlatform/
+*.iml
+*.ipr
+*.iws
+
+# Local
+.DS_Store
+*.log
